@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotstar Clone</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a0033, #2b0057);
+      color: #fff;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: linear-gradient(90deg, #5f00cc, #9b00ff);
+    }
+
+    nav h2 {
+      font-weight: 700;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ff66c4;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                  url('https://i.ytimg.com/vi/8WOJMzz4lSA/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCNr5DKpwon1n-FVDc859E_qDEx_w');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      text-align: center;
+      padding: 100px 20px;
+      animation: moveBackground 8s ease-in-out infinite alternate;
+    }
+    
+
+@keyframes moveBackground {
+  from {
+    background-position: center top;   /* Start at top */
+  }
+  to {
+    background-position: center bottom; /* Move to bottom */
+  }
+}
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background: #ff00b3;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #ff33cc;
+    }
+
+    /* Section Title */
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      margin: 50px 0 20px;
+    }
+
+    /* Movie Cards */
+    .movies {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 0 50px 50px;
+    }
+
+    .card {
+      background: #25004d;
+      border-radius: 12px;
+      width: 230px;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      margin: 10px 0;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      padding: 0 10px 15px;
+      color: #ccc;
+    }
+
+    .card button {
+      margin-bottom: 15px;
+      background: #ff00b3;
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card button:hover {
+      background: #ff33cc;
+    }
+
+    /* Categories Section */
+    .categories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px 50px 80px;
+    }
+
+    .category-btn {
+      background: linear-gradient(90deg, #ff0099, #6600ff);
+      border: none;
+      padding: 12px 40px;
+      border-radius: 25px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .category-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #15002b;
+      font-size: 0.9rem;
+      color: #bbb;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h2>HOTSTAR💫</h2>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Movies</a></li>
+      <li><a href="#">Shows</a></li>
+      <li><a href="#">Sports</a></li>
+      <li><a href="#">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Unlimited Entertainment</h1>
+    <p>Watch your favorite shows, movies, and live sports anytime, anywhere!</p>
+    <button class="btn">Explore Now</button>
+  </section>
+
+  <!-- Trending Movies -->
+  <h2 class="section-title">🔥 Trending Movies</h2>
+  <div class="movies">
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/6d/17/5c/6d175c0aecff3804039d6a83aaf66d31.jpg"alt="OG">
+      <h3>OG</h3>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+      <button>Watch Now</button>
+    </div>
+
+    <div class="card">
+      <img src="https://www.idlebrain.com/images3/wp-37chiruta1024.jpg" alt="Chiruta">
+      <h3>Chiruta</h3>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+      <button>Watch Now</button>
+    </div>
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTwmKKDN8jvMZ1PB1w7yOCn6mFOHHlwTZ77Pr7dc4HDKLZQ3VO4wOuuGauI4NaZrTydFc&usqp=CAU" alt="Massmaharaj">
+      <h3>Massmaharaj</h3>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+      <button>Watch Now</button>
+    </div>
+
+    <div class="card">
+      <img src="https://www.hindustantimes.com/ht-img/img/2023/12/22/1600x900/salaar_review_1703231884816_1703231887255.jpeg" alt="Salaar">
+      <h3>Salaar</h3>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+      <button>Watch Now</button>
+    </div>
+  </div>
+
+  <!-- Popular Categories -->
+  <h2 class="section-title">🎭 Popular Categories</h2>
+  <div class="categories">
+    <button class="category-btn">Action</button>
+    <button class="category-btn">Comedy</button>
+    <button class="category-btn">Crime</button>
+    <button class="category-btn">Horror</button>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Hotstar Clone | Created by PAGIDIKATHULA VENKATESH
+  </footer>
+
+</body>
+</html>
